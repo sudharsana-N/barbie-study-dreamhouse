@@ -1,0 +1,2629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbie Study Dreamhouse</title>
+
+<style>
+:root{
+  --pink:#e90072;
+  --hot:#ff4fa3;
+  --deep:#a90058;
+  --purple:#8d55c7;
+  --ink:#57153e;
+  --muted:#8b5272;
+  --card:#ffffffdc;
+  --shadow:0 15px 35px #b1186b33;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font:16px Georgia,serif;
+  background:
+    radial-gradient(circle at 10% 10%,#fff2a8 0 3%,transparent 22%),
+    radial-gradient(circle at 90% 15%,#ff9bc8 0 5%,transparent 25%),
+    linear-gradient(135deg,#ffb9d9,#fff0f7 48%,#dcaeff);
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background-image:
+    radial-gradient(3px 3px at 8% 18%,#fff,transparent),
+    radial-gradient(2px 2px at 34% 24%,#fff,transparent),
+    radial-gradient(3px 3px at 88% 32%,#fff,transparent);
+  background-size:300px 300px;
+  animation:drift 20s linear infinite;
+}
+
+@keyframes drift{
+  to{transform:translate(-60px,40px)}
+}
+
+button,input,select,textarea{
+  font:inherit;
+}
+
+button{
+  border:0;
+  cursor:pointer;
+}
+
+header{
+  text-align:center;
+  padding:35px 18px 20px;
+}
+
+.logo{
+  font-size:55px;
+}
+
+h1{
+  margin:8px;
+  color:var(--deep);
+  font-size:clamp(2rem,6vw,4rem);
+  text-shadow:2px 2px #fff;
+}
+
+header p{
+  color:var(--muted);
+}
+
+.container{
+  width:min(1280px,94%);
+  margin:auto auto 40px;
+}
+
+.grid,
+.tools{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.card{
+  margin-bottom:18px;
+  padding:20px;
+  border:2px solid white;
+  border-radius:24px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+}
+
+h2,h3{
+  color:var(--deep);
+  margin-top:0;
+}
+
+.welcome{
+  display:flex;
+  gap:16px;
+  align-items:center;
+}
+
+.avatar{
+  display:grid;
+  place-items:center;
+  flex:0 0 78px;
+  height:78px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ff5ba9,#e90072);
+  font-size:40px;
+}
+
+.stats,
+.analytics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+
+.stats{
+  grid-template-columns:repeat(3,1fr);
+}
+
+.stat{
+  text-align:center;
+  padding:12px;
+  border-radius:15px;
+  background:#fff9;
+}
+
+.stat strong{
+  display:block;
+  color:var(--hot);
+  font-size:1.4rem;
+}
+
+.stat small,
+.muted{
+  color:var(--muted);
+}
+
+input,
+select,
+textarea{
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+  border:2px solid #f3a5ca;
+  border-radius:12px;
+  color:var(--ink);
+  background:#fff;
+}
+
+.name{
+  max-width:260px;
+}
+
+.btn{
+  padding:9px 13px;
+  margin:4px 3px 0 0;
+  border-radius:12px;
+  color:#fff;
+  background:linear-gradient(135deg,var(--pink),var(--hot));
+}
+
+.secondary{
+  color:var(--deep)!important;
+  background:#fff;
+}
+
+.danger{
+  background:#b72f75;
+}
+
+.progress{
+  height:18px;
+  overflow:hidden;
+  border-radius:99px;
+  background:#f7c5dc;
+}
+
+.fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(
+    90deg,
+    var(--hot),
+    var(--pink),
+    var(--purple)
+  );
+  transition:.4s;
+}
+
+.label{
+  display:flex;
+  justify-content:space-between;
+  margin:7px 0;
+  color:var(--muted);
+}
+
+.subject{
+  overflow:hidden;
+  padding:0;
+}
+
+.subject-head{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:15px;
+  color:#fff;
+  background:linear-gradient(110deg,var(--c),var(--l));
+}
+
+.subject-head h3{
+  margin:0;
+  color:#fff;
+}
+
+.subject-head p{
+  margin:4px 0;
+  font-size:.8rem;
+}
+
+.percent{
+  padding:10px;
+  border-radius:14px;
+  color:var(--deep);
+  background:#fffe;
+  font-weight:bold;
+}
+
+.subject-body{
+  padding:12px;
+}
+
+.unit{
+  margin:7px 0;
+  border-radius:13px;
+  background:#ffe1f1bf;
+}
+
+.unit summary{
+  padding:11px;
+  cursor:pointer;
+  color:var(--deep);
+  font-weight:bold;
+}
+
+.topic{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  padding:8px;
+  margin:5px;
+  border-radius:10px;
+  background:#fff9;
+  cursor:pointer;
+}
+
+.topic input{
+  width:auto;
+  margin:0;
+}
+
+.topic-text{
+  flex:1;
+}
+
+.done .topic-text{
+  text-decoration:line-through;
+  opacity:.6;
+}
+
+.topic-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  margin-top:5px;
+}
+
+.tiny{
+  padding:5px 8px;
+  border-radius:8px;
+  color:var(--deep);
+  background:#ffe2ef;
+  font-size:.72rem;
+}
+
+.timer{
+  text-align:center;
+}
+
+.timerDisplay{
+  font:bold 4rem Arial;
+  color:var(--pink);
+}
+
+.flashbox{
+  min-height:160px;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  border-radius:16px;
+  text-align:center;
+  background:linear-gradient(
+    135deg,
+    #fff1a9,
+    #ffd1e8,
+    #d8c4ff
+  );
+}
+
+.flashtext{
+  font-size:1.3rem;
+  color:var(--deep);
+}
+
+.review{
+  padding:8px 11px;
+  border-radius:10px;
+  color:white;
+}
+
+.again{background:#d52b71}
+.hard{background:#d88133}
+.good{background:#48a47b}
+.easy{background:#7655c7}
+
+.quizq{
+  padding:15px;
+  border-radius:15px;
+  background:#fff5fb;
+}
+
+.option{
+  display:block;
+  width:100%;
+  padding:10px;
+  margin:7px 0;
+  border:2px solid #f3b3d2;
+  border-radius:10px;
+  text-align:left;
+  background:#fff;
+  color:var(--ink);
+}
+
+.correct{
+  background:#d9f7e8!important;
+  border-color:#399e70!important;
+}
+
+.wrong{
+  background:#ffe0eb!important;
+  border-color:#d83e76!important;
+}
+
+.barrow{
+  display:grid;
+  grid-template-columns:190px 1fr 45px;
+  gap:8px;
+  align-items:center;
+  margin:8px 0;
+  color:var(--muted);
+}
+
+.bar{
+  height:10px;
+  border-radius:99px;
+  background:#f5c4db;
+}
+
+.bar i{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:99px;
+  background:linear-gradient(
+    90deg,
+    var(--hot),
+    var(--purple)
+  );
+}
+
+.topic-notes{
+  display:grid;
+  gap:8px;
+  margin:7px 5px;
+  padding:10px;
+  border:1px dashed #e691bb;
+  border-radius:12px;
+  background:#fff5fa;
+}
+
+.topic-note-list{
+  display:grid;
+  gap:6px;
+}
+
+.note-item{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:flex-start;
+  padding:8px;
+  border-radius:9px;
+  background:#fff;
+}
+
+.note-item img{
+  max-width:90px;
+  max-height:65px;
+  border-radius:7px;
+}
+
+.note-actions{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+}
+
+.file-label{
+  display:inline-block;
+  padding:7px 9px;
+  border-radius:9px;
+  color:var(--deep);
+  background:#ffe2ef;
+  font-size:.76rem;
+  cursor:pointer;
+}
+
+.file-label input{
+  display:none;
+}
+
+.empty{
+  padding:15px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.toast{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  padding:13px;
+  border-radius:13px;
+  background:#fff0a9;
+  color:var(--deep);
+  box-shadow:var(--shadow);
+  opacity:0;
+  transform:translateY(15px);
+  transition:.3s;
+  z-index:1000;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:20px;
+}
+
+@media(max-width:850px){
+  .grid,
+  .tools{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:600px){
+  .welcome{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .stats,
+  .analytics{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .barrow{
+    grid-template-columns:1fr;
+  }
+
+  .topic{
+    flex-wrap:wrap;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎀</div>
+  <h1>Barbie Study Dreamhouse</h1>
+  <p>
+    Study in style, attach notes to every topic,
+    and become the star of your academic dream world.
+  </p>
+</header>
+
+<main class="container">
+
+<section class="grid">
+
+<div class="card welcome">
+  <div class="avatar">👱‍♀️</div>
+
+  <div>
+    <h2>
+      Welcome,
+      <span id="nameDisplay">Study Star</span>!
+    </h2>
+
+    <p>
+      Complete topics, attach notes, PDFs, images,
+      and links, then practise until you sparkle.
+    </p>
+
+    <input
+      class="name"
+      id="name"
+      placeholder="Enter your Barbie name"
+    >
+  </div>
+</div>
+
+<div class="card stats">
+
+  <div class="stat">
+    💎
+    <strong id="xp">0</strong>
+    <small>Glam XP</small>
+  </div>
+
+  <div class="stat">
+    💖
+    <strong id="streak">0</strong>
+    <small>Streak</small>
+  </div>
+
+  <div class="stat">
+    👑
+    <strong id="level">1</strong>
+    <small>Level</small>
+  </div>
+
+</div>
+
+</section>
+
+
+<section class="card">
+
+<h2>
+  💗 Dreamhouse Progress
+  <span class="muted" id="levelName"></span>
+</h2>
+
+<div class="progress">
+  <div class="fill" id="overallFill"></div>
+</div>
+
+<div class="label">
+  <span id="overallLabel">0 topics</span>
+  <span id="overallPct">0%</span>
+</div>
+
+<button class="btn" id="studyBtn">
+  💖 Mark Today Studied
+</button>
+
+<button class="btn secondary" id="exportBtn">
+  📔 Export Progress
+</button>
+
+<button class="btn danger" id="resetBtn">
+  🧹 Reset
+</button>
+
+</section>
+
+
+<section class="grid">
+
+<div id="subjects"></div>
+
+<aside>
+
+<section class="card timer">
+
+<h2>🎀 Study Glow Timer</h2>
+
+<div class="timerDisplay" id="timer">
+  25:00
+</div>
+
+<p class="muted" id="timerMsg">
+  Time to sparkle and focus!
+</p>
+
+<button class="btn" id="start">Start</button>
+<button class="btn secondary" id="pause">Pause</button>
+<button class="btn secondary" id="resetTimer">Reset</button>
+
+<br>
+
+<button class="btn secondary preset" data-min="5">
+  5 min
+</button>
+
+<button class="btn secondary preset" data-min="25">
+  25 min
+</button>
+
+<button class="btn secondary preset" data-min="50">
+  50 min
+</button>
+
+</section>
+
+
+<section class="card">
+
+<h2>📅 Exam Countdown</h2>
+
+<input id="exam" type="date">
+
+<div class="muted" id="countdown">
+  No exam date selected
+</div>
+
+</section>
+
+
+<section class="card">
+
+<h2>💌 Barbie Notes</h2>
+
+<textarea
+  id="notes"
+  rows="7"
+  placeholder="Write goals, difficult topics, revision plans, or affirmations..."
+></textarea>
+
+<button class="btn" id="saveNotes">
+  💾 Save Notes
+</button>
+
+<button class="btn secondary" id="clearNotes">
+  🧹 Clear Notes
+</button>
+
+<p class="muted" id="notesStatus">
+  Notes save automatically in this browser.
+</p>
+
+</section>
+
+</aside>
+
+</section>
+
+
+<section class="tools">
+
+<section class="card">
+
+<h2>
+  🃏 Flashcard Studio
+  <span class="muted" id="cardCount">0 cards</span>
+</h2>
+
+<input id="question" placeholder="Question">
+<input id="answer" placeholder="Answer">
+
+<select id="cardSubject">
+  <option value="">Select subject</option>
+  <option>Computer Networks</option>
+  <option>Theory of Computations</option>
+  <option>Mathematical Foundations of Computer Science</option>
+  <option>Operating Systems</option>
+</select>
+
+<button class="btn" id="createCard">
+  💖 Create Flashcard
+</button>
+
+<select id="cardFilter">
+  <option value="all">All subjects</option>
+  <option>Computer Networks</option>
+  <option>Theory of Computations</option>
+  <option>Mathematical Foundations of Computer Science</option>
+  <option>Operating Systems</option>
+</select>
+
+<div class="flashbox" id="flashbox">
+  Create a card to begin.
+</div>
+
+<button class="btn" id="showAnswer">
+  👀 Show Answer
+</button>
+
+<button class="btn secondary" id="nextCard">
+  Next Card
+</button>
+
+<div>
+
+<button class="review again" data-rate="Again">
+  Again
+</button>
+
+<button class="review hard" data-rate="Hard">
+  Hard
+</button>
+
+<button class="review good" data-rate="Good">
+  Good
+</button>
+
+<button class="review easy" data-rate="Easy">
+  Easy
+</button>
+
+</div>
+
+</section>
+
+
+<section class="card">
+
+<h2>
+  📝 Quiz Mode
+  <span class="muted" id="score">Score: 0</span>
+</h2>
+
+<select id="quizFilter">
+  <option value="all">All subjects</option>
+  <option>Computer Networks</option>
+  <option>Theory of Computations</option>
+  <option>Mathematical Foundations of Computer Science</option>
+  <option>Operating Systems</option>
+</select>
+
+<div id="quiz"></div>
+
+<button class="btn" id="newQuiz">
+  ✨ New Quiz
+</button>
+
+<button class="btn secondary" id="retryQuiz">
+  🔁 Retry
+</button>
+
+</section>
+
+</section>
+
+
+<section class="card">
+
+<h2>📊 Weekly Analytics</h2>
+
+<div class="analytics">
+
+<div class="stat">
+  <strong id="weekTopics">0</strong>
+  <small>Study days</small>
+</div>
+
+<div class="stat">
+  <strong id="weekCards">0</strong>
+  <small>Cards reviewed</small>
+</div>
+
+<div class="stat">
+  <strong id="weekAccuracy">0%</strong>
+  <small>Quiz accuracy</small>
+</div>
+
+<div class="stat">
+  <strong id="weekXP">0</strong>
+  <small>XP earned</small>
+</div>
+
+</div>
+
+<hr>
+
+<div id="subjectAnalytics"></div>
+
+</section>
+
+</main>
+
+<footer>
+  🎀 Barbie Study Dreamhouse • Keep studying, keep sparkling! 💖
+</footer>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* =========================================================
+   BARBIE STUDY DREAMHOUSE
+========================================================= */
+
+
+/* =========================================================
+   SYLLABUS
+========================================================= */
+
+const syllabus = {
+
+  "Operating Systems":{
+    code:"CSOS",
+    color:"#e90072",
+    light:"#ff75b8",
+
+    units:{
+      "Unit 1 — Overview and Process Management":[
+        "Introduction",
+        "Operating System Structures",
+        "Operating System Services",
+        "System Calls",
+        "Process Concept",
+        "Process Scheduling",
+        "Operations on Processes",
+        "Inter Process Communication",
+        "Threads"
+      ],
+
+      "Unit 2 — Process Synchronization":[
+        "Process Synchronization",
+        "Critical Section Problem",
+        "Peterson's Solution",
+        "Synchronization Hardware",
+        "Mutex Locks",
+        "Semaphores",
+        "Classical Synchronization Problems"
+      ],
+
+      "Unit 3 — CPU Scheduling":[
+        "Basic Concepts",
+        "Scheduling Criteria",
+        "Scheduling Algorithms",
+        "FCFS",
+        "SJF",
+        "Priority Scheduling",
+        "Round Robin",
+        "Multilevel Queue Scheduling"
+      ],
+
+      "Unit 4 — Memory Management":[
+        "Memory Management Strategies",
+        "Swapping",
+        "Contiguous Memory Allocation",
+        "Paging",
+        "Segmentation",
+        "Virtual Memory",
+        "Demand Paging",
+        "Page Replacement"
+      ],
+
+      "Unit 5 — Storage and File Systems":[
+        "File Concept",
+        "Access Methods",
+        "Directory Structure",
+        "File System Mounting",
+        "File Sharing",
+        "File Protection",
+        "Disk Structure",
+        "Disk Scheduling"
+      ]
+    }
+  },
+
+
+  "Mathematical Foundations of Computer Science":{
+    code:"CSMF",
+    color:"#8d55c7",
+    light:"#b994e8",
+
+    units:{
+      "Unit 1 — Mathematical Logic":[
+        "Propositions",
+        "Logical Connectives",
+        "Truth Tables",
+        "Logical Equivalence",
+        "Predicates",
+        "Quantifiers",
+        "Rules of Inference"
+      ],
+
+      "Unit 2 — Set Theory":[
+        "Sets",
+        "Subsets",
+        "Power Sets",
+        "Cartesian Products",
+        "Set Operations",
+        "Venn Diagrams",
+        "Relations"
+      ],
+
+      "Unit 3 — Functions":[
+        "Functions",
+        "One-to-One Functions",
+        "Onto Functions",
+        "Bijective Functions",
+        "Composition of Functions",
+        "Inverse Functions"
+      ],
+
+      "Unit 4 — Counting":[
+        "Basic Counting Principles",
+        "Permutations",
+        "Combinations",
+        "Pigeonhole Principle",
+        "Inclusion Exclusion Principle"
+      ],
+
+      "Unit 5 — Graph Theory":[
+        "Graphs",
+        "Graph Terminology",
+        "Types of Graphs",
+        "Paths",
+        "Cycles",
+        "Connected Graphs",
+        "Trees"
+      ]
+    }
+  },
+
+
+  "Theory of Computations":{
+    code:"CSTOC",
+    color:"#ff4fa3",
+    light:"#ff91c5",
+
+    units:{
+      "Unit 1 — Fundamentals":[
+        "Alphabets",
+        "Strings",
+        "Languages",
+        "Basic Operations on Languages",
+        "Concatenation",
+        "Union",
+        "Kleene Star"
+      ],
+
+      "Unit 2 — Finite Automata":[
+        "Finite Automata",
+        "Deterministic Finite Automata",
+        "Non Deterministic Finite Automata",
+        "DFA to NFA",
+        "NFA to DFA",
+        "Epsilon NFA"
+      ],
+
+      "Unit 3 — Regular Languages":[
+        "Regular Expressions",
+        "Regular Languages",
+        "Regular Grammar",
+        "Closure Properties",
+        "Pumping Lemma"
+      ],
+
+      "Unit 4 — Context Free Grammar":[
+        "Context Free Grammar",
+        "Derivations",
+        "Parse Trees",
+        "Ambiguity",
+        "Chomsky Normal Form",
+        "Greibach Normal Form"
+      ],
+
+      "Unit 5 — Turing Machines":[
+        "Turing Machine",
+        "Formal Definition",
+        "Language Recognition",
+        "Variants of Turing Machines",
+        "Decidability",
+        "Undecidability"
+      ]
+    }
+  },
+
+
+  "Computer Networks":{
+    code:"CSCN",
+    color:"#d84b9b",
+    light:"#f28bc5",
+
+    units:{
+      "Unit 1 — Introduction":[
+        "Network Components",
+        "Network Types",
+        "Network Topologies",
+        "Protocol Architecture",
+        "OSI Model",
+        "TCP/IP Model"
+      ],
+
+      "Unit 2 — Data Link Layer":[
+        "Framing",
+        "Error Detection",
+        "Error Correction",
+        "Flow Control",
+        "Stop and Wait",
+        "Sliding Window",
+        "HDLC"
+      ],
+
+      "Unit 3 — Network Layer":[
+        "Network Layer Services",
+        "IPv4",
+        "IPv6",
+        "IP Addressing",
+        "Subnetting",
+        "Routing",
+        "Routing Algorithms"
+      ],
+
+      "Unit 4 — Transport Layer":[
+        "Transport Layer Services",
+        "UDP",
+        "TCP",
+        "Flow Control",
+        "Congestion Control",
+        "TCP Connection Management"
+      ],
+
+      "Unit 5 — Application Layer":[
+        "DNS",
+        "HTTP",
+        "FTP",
+        "SMTP",
+        "DHCP",
+        "Network Security Basics"
+      ]
+    }
+  }
+
+};
+
+
+/* =========================================================
+   FLASHCARDS
+========================================================= */
+
+const defaultCards = [
+
+  {
+    q:"What is an Operating System?",
+    a:"System software that manages computer hardware and provides services to application programs.",
+    subject:"Operating Systems"
+  },
+
+  {
+    q:"What is a process?",
+    a:"A program in execution.",
+    subject:"Operating Systems"
+  },
+
+  {
+    q:"What is a DFA?",
+    a:"A deterministic finite automaton has exactly one transition for every state and input symbol.",
+    subject:"Theory of Computations"
+  },
+
+  {
+    q:"What is Kleene Star?",
+    a:"The Kleene star represents zero or more repetitions of a language or symbol.",
+    subject:"Theory of Computations"
+  },
+
+  {
+    q:"What is a set?",
+    a:"A well-defined collection of distinct objects.",
+    subject:"Mathematical Foundations of Computer Science"
+  },
+
+  {
+    q:"What is a graph?",
+    a:"A graph consists of vertices and edges connecting pairs of vertices.",
+    subject:"Mathematical Foundations of Computer Science"
+  },
+
+  {
+    q:"What is TCP?",
+    a:"Transmission Control Protocol is a connection-oriented transport-layer protocol.",
+    subject:"Computer Networks"
+  },
+
+  {
+    q:"What is an IP address?",
+    a:"A logical address used to identify a device on a network.",
+    subject:"Computer Networks"
+  }
+
+];
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let state = JSON.parse(
+  localStorage.getItem("barbieStudyState") || "null"
+) || {
+
+  name:"Study Star",
+
+  completed:{},
+
+  xp:0,
+
+  streak:0,
+
+  lastStudy:"",
+
+  studyDays:[],
+
+  notes:"",
+
+  exam:"",
+
+  cards:defaultCards,
+
+  reviews:0,
+
+  quizCorrect:0,
+
+  quizTotal:0
+};
+
+
+/* =========================================================
+   SAVE
+========================================================= */
+
+function saveState(){
+
+  localStorage.setItem(
+    "barbieStudyState",
+    JSON.stringify(state)
+  );
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function toast(message){
+
+  const el=document.getElementById("toast");
+
+  el.textContent=message;
+
+  el.classList.add("show");
+
+  setTimeout(()=>{
+    el.classList.remove("show");
+  },2200);
+
+}
+
+
+/* =========================================================
+   NAME
+========================================================= */
+
+const nameInput=document.getElementById("name");
+
+nameInput.value=state.name==="Study Star" ? "" : state.name;
+
+nameInput.addEventListener("input",()=>{
+
+  state.name=nameInput.value.trim() || "Study Star";
+
+  document.getElementById("nameDisplay").textContent=state.name;
+
+  saveState();
+
+});
+
+
+/* =========================================================
+   SUBJECT RENDERING
+========================================================= */
+
+function topicId(subject,unit,topic){
+
+  return subject+"__"+unit+"__"+topic;
+
+}
+
+
+function renderSubjects(){
+
+  const container=document.getElementById("subjects");
+
+  container.innerHTML="";
+
+  Object.entries(syllabus).forEach(
+    ([subject,data])=>{
+
+      let total=0;
+      let done=0;
+
+      Object.entries(data.units).forEach(
+        ([unit,topics])=>{
+
+          total+=topics.length;
+
+          topics.forEach(topic=>{
+
+            if(state.completed[
+              topicId(subject,unit,topic)
+            ]){
+              done++;
+            }
+
+          });
+
+        }
+      );
+
+      const pct=total
+        ? Math.round(done/total*100)
+        : 0;
+
+      const article=document.createElement("article");
+
+      article.className="card subject";
+
+      article.innerHTML=`
+
+        <div
+          class="subject-head"
+          style="--c:${data.color};--l:${data.light}"
+        >
+
+          <div>
+            <h3>${subject}</h3>
+            <p>${data.code}</p>
+          </div>
+
+          <div class="percent">
+            ${pct}%
+          </div>
+
+        </div>
+
+        <div class="subject-body">
+
+          <div class="progress">
+            <div
+              class="fill"
+              style="width:${pct}%"
+            ></div>
+          </div>
+
+          <div class="label">
+            <span>${done}/${total} topics</span>
+            <span>${pct}%</span>
+          </div>
+
+          ${Object.entries(data.units).map(
+            ([unit,topics])=>`
+
+              <details class="unit">
+
+                <summary>
+                  ${unit}
+                </summary>
+
+                ${topics.map(topic=>{
+
+                  const id=topicId(
+                    subject,
+                    unit,
+                    topic
+                  );
+
+                  const isDone=!!state.completed[id];
+
+                  return `
+
+                    <div
+                      class="topic ${isDone?"done":""}"
+                      data-id="${escapeHTML(id)}"
+                    >
+
+                      <input
+                        type="checkbox"
+                        ${isDone?"checked":""}
+                        class="topicCheck"
+                      >
+
+                      <div class="topic-text">
+
+                        <strong>
+                          ${escapeHTML(topic)}
+                        </strong>
+
+                        <div class="topic-actions">
+
+                          <button
+                            class="tiny add-note"
+                            data-subject="${escapeAttr(subject)}"
+                            data-unit="${escapeAttr(unit)}"
+                            data-topic="${escapeAttr(topic)}"
+                          >
+                            📝 Add Note
+                          </button>
+
+                        </div>
+
+                        <div
+                          class="topic-notes"
+                          data-notes="${escapeAttr(id)}"
+                        >
+                          ${renderTopicNotes(id)}
+                        </div>
+
+                      </div>
+
+                    </div>
+                  `;
+
+                }).join("")}
+
+              </details>
+
+          `).join("")}
+
+        </div>
+      `;
+
+      container.appendChild(article);
+
+    }
+  );
+
+
+  document.querySelectorAll(".topicCheck")
+    .forEach(check=>{
+
+      check.addEventListener("change",function(){
+
+        const topic=this.closest(".topic");
+
+        const id=topic.dataset.id;
+
+        state.completed[id]=this.checked;
+
+        if(this.checked){
+
+          state.xp+=10;
+
+          toast("💖 Topic completed! +10 XP");
+
+        }
+
+        else{
+
+          state.xp=Math.max(
+            0,
+            state.xp-10
+          );
+
+        }
+
+        saveState();
+
+        updateAll();
+
+      });
+
+    });
+
+
+  document.querySelectorAll(".add-note")
+    .forEach(btn=>{
+
+      btn.addEventListener("click",()=>{
+
+        const subject=btn.dataset.subject;
+        const unit=btn.dataset.unit;
+        const topic=btn.dataset.topic;
+
+        addTopicNote(
+          subject,
+          unit,
+          topic
+        );
+
+      });
+
+    });
+
+}
+
+
+function renderTopicNotes(id){
+
+  const notes=state.topicNotes?.[id] || [];
+
+  if(!notes.length){
+
+    return `
+      <small class="muted">
+        No notes attached.
+      </small>
+    `;
+
+  }
+
+  return `
+    <div class="topic-note-list">
+
+      ${notes.map(
+        (note,index)=>`
+
+          <div class="note-item">
+
+            <div>
+
+              <strong>
+                ${escapeHTML(note.title || "Note")}
+              </strong>
+
+              <div>
+                ${escapeHTML(note.text || "")}
+              </div>
+
+              ${
+                note.link
+                ? `<a href="${escapeAttr(note.link)}"
+                     target="_blank">
+                     🔗 Open link
+                   </a>`
+                :""
+              }
+
+            </div>
+
+            <div class="note-actions">
+
+              <button
+                class="tiny"
+                onclick="deleteTopicNote('${escapeAttr(id)}',${index})"
+              >
+                🗑️
+              </button>
+
+            </div>
+
+          </div>
+
+      `).join("")}
+
+    </div>
+  `;
+
+}
+
+
+function addTopicNote(subject,unit,topic){
+
+  const id=topicId(
+    subject,
+    unit,
+    topic
+  );
+
+  const title=prompt(
+    "Note title:"
+  );
+
+  if(title===null)return;
+
+  const text=prompt(
+    "Write your note:"
+  );
+
+  if(text===null)return;
+
+  const link=prompt(
+    "Optional link (leave empty if none):"
+  ) || "";
+
+  if(!state.topicNotes){
+    state.topicNotes={};
+  }
+
+  if(!state.topicNotes[id]){
+    state.topicNotes[id]=[];
+  }
+
+  state.topicNotes[id].push({
+    title,
+    text,
+    link
+  });
+
+  saveState();
+
+  renderSubjects();
+
+  toast("📝 Note attached!");
+
+}
+
+
+function deleteTopicNote(id,index){
+
+  if(!state.topicNotes?.[id])return;
+
+  state.topicNotes[id].splice(index,1);
+
+  saveState();
+
+  renderSubjects();
+
+  toast("🧹 Note deleted");
+
+}
+
+
+/* =========================================================
+   ESCAPE HELPERS
+========================================================= */
+
+function escapeHTML(value){
+
+  return String(value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+function escapeAttr(value){
+
+  return escapeHTML(value);
+
+}
+
+
+/* =========================================================
+   OVERALL PROGRESS
+========================================================= */
+
+function getProgress(){
+
+  let total=0;
+  let done=0;
+
+  Object.entries(syllabus).forEach(
+    ([subject,data])=>{
+
+      Object.entries(data.units).forEach(
+        ([unit,topics])=>{
+
+          total+=topics.length;
+
+          topics.forEach(topic=>{
+
+            if(state.completed[
+              topicId(subject,unit,topic)
+            ]){
+              done++;
+            }
+
+          });
+
+        }
+      );
+
+    }
+  );
+
+  return {
+    total,
+    done,
+    pct:total
+      ? Math.round(done/total*100)
+      :0
+  };
+
+}
+
+
+function updateProgress(){
+
+  const p=getProgress();
+
+  document.getElementById("overallFill")
+    .style.width=p.pct+"%";
+
+  document.getElementById("overallLabel")
+    .textContent=
+    `${p.done} / ${p.total} topics`;
+
+  document.getElementById("overallPct")
+    .textContent=p.pct+"%";
+
+
+  let level=1;
+
+  if(state.xp>=100)level=2;
+  if(state.xp>=250)level=3;
+  if(state.xp>=500)level=4;
+  if(state.xp>=800)level=5;
+
+  document.getElementById("level")
+    .textContent=level;
+
+  const names=[
+    "Dreamhouse Beginner",
+    "Study Princess",
+    "Academic Barbie",
+    "Study Superstar",
+    "Dreamhouse Queen"
+  ];
+
+  document.getElementById("levelName")
+    .textContent=
+    "• "+names[Math.min(level-1,names.length-1)];
+
+  document.getElementById("xp")
+    .textContent=state.xp;
+
+  document.getElementById("streak")
+    .textContent=state.streak;
+
+}
+
+
+/* =========================================================
+   STUDY STREAK
+========================================================= */
+
+document.getElementById("studyBtn")
+  .addEventListener("click",()=>{
+
+    const today=
+      new Date().toISOString().slice(0,10);
+
+    if(state.lastStudy===today){
+
+      toast("💖 You already studied today!");
+
+      return;
+    }
+
+    const yesterday=
+      new Date(Date.now()-86400000)
+      .toISOString()
+      .slice(0,10);
+
+    if(state.lastStudy===yesterday){
+
+      state.streak++;
+
+    }else{
+
+      state.streak=1;
+
+    }
+
+    state.lastStudy=today;
+
+    if(!state.studyDays.includes(today)){
+      state.studyDays.push(today);
+    }
+
+    state.xp+=25;
+
+    saveState();
+
+    updateAll();
+
+    toast("🎀 Study day marked! +25 XP");
+
+  });
+
+
+/* =========================================================
+   NOTES
+========================================================= */
+
+const notes=document.getElementById("notes");
+
+notes.value=state.notes || "";
+
+notes.addEventListener("input",()=>{
+
+  state.notes=notes.value;
+
+  saveState();
+
+});
+
+
+document.getElementById("saveNotes")
+  .addEventListener("click",()=>{
+
+    state.notes=notes.value;
+
+    saveState();
+
+    document.getElementById("notesStatus")
+      .textContent="💖 Notes saved!";
+
+    toast("💌 Notes saved");
+
+  });
+
+
+document.getElementById("clearNotes")
+  .addEventListener("click",()=>{
+
+    if(!confirm("Clear your Barbie notes?"))return;
+
+    notes.value="";
+
+    state.notes="";
+
+    saveState();
+
+    toast("🧹 Notes cleared");
+
+  });
+
+
+/* =========================================================
+   EXAM COUNTDOWN
+========================================================= */
+
+const exam=document.getElementById("exam");
+
+exam.value=state.exam || "";
+
+exam.addEventListener("change",()=>{
+
+  state.exam=exam.value;
+
+  saveState();
+
+  updateCountdown();
+
+});
+
+
+function updateCountdown(){
+
+  const output=
+    document.getElementById("countdown");
+
+  if(!state.exam){
+
+    output.textContent=
+      "No exam date selected";
+
+    return;
+  }
+
+  const examDate=
+    new Date(state.exam+"T00:00:00");
+
+  const today=new Date();
+
+  today.setHours(0,0,0,0);
+
+  const days=Math.ceil(
+    (examDate-today)/86400000
+  );
+
+  if(days<0){
+
+    output.textContent=
+      "🎀 Exam date has passed.";
+
+  }else if(days===0){
+
+    output.textContent=
+      "💗 Your exam is TODAY!";
+
+  }else{
+
+    output.textContent=
+      `💖 ${days} day${days===1?"":"s"} remaining`;
+
+  }
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+let timerSeconds=25*60;
+let timerInterval=null;
+
+function renderTimer(){
+
+  const min=Math.floor(
+    timerSeconds/60
+  );
+
+  const sec=timerSeconds%60;
+
+  document.getElementById("timer")
+    .textContent=
+    `${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+
+}
+
+
+document.getElementById("start")
+  .addEventListener("click",()=>{
+
+    if(timerInterval)return;
+
+    document.getElementById("timerMsg")
+      .textContent="✨ Focus mode activated!";
+
+    timerInterval=setInterval(()=>{
+
+      if(timerSeconds<=0){
+
+        clearInterval(timerInterval);
+
+        timerInterval=null;
+
+        document.getElementById("timerMsg")
+          .textContent="🎉 Session complete!";
+
+        state.xp+=20;
+
+        saveState();
+
+        updateAll();
+
+        toast("👑 Study session complete! +20 XP");
+
+        return;
+
+      }
+
+      timerSeconds--;
+
+      renderTimer();
+
+    },1000);
+
+  });
+
+
+document.getElementById("pause")
+  .addEventListener("click",()=>{
+
+    clearInterval(timerInterval);
+
+    timerInterval=null;
+
+    document.getElementById("timerMsg")
+      .textContent="⏸️ Timer paused.";
+
+  });
+
+
+document.getElementById("resetTimer")
+  .addEventListener("click",()=>{
+
+    clearInterval(timerInterval);
+
+    timerInterval=null;
+
+    timerSeconds=25*60;
+
+    renderTimer();
+
+    document.getElementById("timerMsg")
+      .textContent=
+      "Time to sparkle and focus!";
+
+  });
+
+
+document.querySelectorAll(".preset")
+  .forEach(btn=>{
+
+    btn.addEventListener("click",()=>{
+
+      clearInterval(timerInterval);
+
+      timerInterval=null;
+
+      timerSeconds=
+        Number(btn.dataset.min)*60;
+
+      renderTimer();
+
+    });
+
+  });
+
+
+/* =========================================================
+   FLASHCARDS
+========================================================= */
+
+let currentCard=null;
+let answerShown=false;
+
+
+function filteredCards(){
+
+  const filter=
+    document.getElementById("cardFilter").value;
+
+  if(filter==="all"){
+    return state.cards;
+  }
+
+  return state.cards.filter(
+    card=>card.subject===filter
+  );
+
+}
+
+
+function updateCardCount(){
+
+  const cards=filteredCards();
+
+  document.getElementById("cardCount")
+    .textContent=
+    `${cards.length} card${cards.length===1?"":"s"}`;
+
+}
+
+
+function showCard(){
+
+  const cards=filteredCards();
+
+  updateCardCount();
+
+  if(!cards.length){
+
+    currentCard=null;
+
+    document.getElementById("flashbox")
+      .innerHTML=
+      `<span class="muted">
+        No cards available for this subject.
+      </span>`;
+
+    return;
+  }
+
+  currentCard=
+    cards[Math.floor(Math.random()*cards.length)];
+
+  answerShown=false;
+
+  document.getElementById("flashbox")
+    .innerHTML=`
+
+      <div>
+
+        <div class="flashtext">
+          ${escapeHTML(currentCard.q)}
+        </div>
+
+        <br>
+
+        <small class="muted">
+          ${escapeHTML(currentCard.subject)}
+        </small>
+
+      </div>
+    `;
+
+}
+
+
+document.getElementById("createCard")
+  .addEventListener("click",()=>{
+
+    const q=
+      document.getElementById("question")
+      .value.trim();
+
+    const a=
+      document.getElementById("answer")
+      .value.trim();
+
+    const subject=
+      document.getElementById("cardSubject")
+      .value;
+
+    if(!q || !a || !subject){
+
+      toast("💗 Fill question, answer and subject.");
+
+      return;
+    }
+
+    state.cards.push({
+      q,
+      a,
+      subject
+    });
+
+    document.getElementById("question").value="";
+    document.getElementById("answer").value="";
+
+    saveState();
+
+    updateCardCount();
+
+    showCard();
+
+    toast("🃏 Flashcard created!");
+
+  });
+
+
+document.getElementById("cardFilter")
+  .addEventListener("change",showCard);
+
+
+document.getElementById("nextCard")
+  .addEventListener("click",showCard);
+
+
+document.getElementById("showAnswer")
+  .addEventListener("click",()=>{
+
+    if(!currentCard){
+
+      showCard();
+
+      return;
+    }
+
+    answerShown=true;
+
+    document.getElementById("flashbox")
+      .innerHTML=`
+
+        <div>
+
+          <div class="flashtext">
+            ${escapeHTML(currentCard.a)}
+          </div>
+
+          <br>
+
+          <small class="muted">
+            Answer
+          </small>
+
+        </div>
+      `;
+
+  });
+
+
+document.querySelectorAll(".review")
+  .forEach(btn=>{
+
+    btn.addEventListener("click",()=>{
+
+      if(!currentCard){
+
+        toast("🃏 Create a card first.");
+
+        return;
+      }
+
+      state.reviews++;
+
+      const rate=btn.dataset.rate;
+
+      if(rate==="Again"){
+        state.xp+=1;
+      }
+
+      if(rate==="Hard"){
+        state.xp+=3;
+      }
+
+      if(rate==="Good"){
+        state.xp+=5;
+      }
+
+      if(rate==="Easy"){
+        state.xp+=7;
+      }
+
+      saveState();
+
+      updateAll();
+
+      toast(`✨ ${rate} review recorded!`);
+
+      showCard();
+
+    });
+
+  });
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+const quizBank=[
+
+  {
+    q:"Which scheduling algorithm uses a time quantum?",
+    options:[
+      "FCFS",
+      "Round Robin",
+      "SJF",
+      "Priority"
+    ],
+    answer:1,
+    subject:"Operating Systems"
+  },
+
+  {
+    q:"Which of these is a regular language representation?",
+    options:[
+      "Regular Expression",
+      "SQL",
+      "HTML",
+      "CSS"
+    ],
+    answer:0,
+    subject:"Theory of Computations"
+  },
+
+  {
+    q:"A DFA has how many transitions for each state and input symbol?",
+    options:[
+      "Exactly one",
+      "Zero or more",
+      "At least two",
+      "Exactly two"
+    ],
+    answer:0,
+    subject:"Theory of Computations"
+  },
+
+  {
+    q:"Which protocol is connection-oriented?",
+    options:[
+      "UDP",
+      "IP",
+      "TCP",
+      "DNS"
+    ],
+    answer:2,
+    subject:"Computer Networks"
+  },
+
+  {
+    q:"How many elements are in the power set of a set containing n elements?",
+    options:[
+      "n",
+      "2n",
+      "2^n",
+      "n^2"
+    ],
+    answer:2,
+    subject:"Mathematical Foundations of Computer Science"
+  },
+
+  {
+    q:"Which device forwards packets between networks?",
+    options:[
+      "Hub",
+      "Router",
+      "Keyboard",
+      "Monitor"
+    ],
+    answer:1,
+    subject:"Computer Networks"
+  },
+
+  {
+    q:"What is the smallest unit in a graph?",
+    options:[
+      "Vertex",
+      "Protocol",
+      "Packet",
+      "Process"
+    ],
+    answer:0,
+    subject:"Mathematical Foundations of Computer Science"
+  },
+
+  {
+    q:"Which OS component manages processes?",
+    options:[
+      "Process scheduler",
+      "Compiler",
+      "Browser",
+      "Text editor"
+    ],
+    answer:0,
+    subject:"Operating Systems"
+  }
+
+];
+
+let currentQuiz=[];
+let quizIndex=0;
+let quizScore=0;
+
+
+function getQuizQuestions(){
+
+  const filter=
+    document.getElementById("quizFilter").value;
+
+  let pool=quizBank;
+
+  if(filter!=="all"){
+
+    pool=quizBank.filter(
+      q=>q.subject===filter
+    );
+
+  }
+
+  return [...pool]
+    .sort(()=>Math.random()-.5)
+    .slice(0,5);
+
+}
+
+
+function newQuiz(){
+
+  currentQuiz=getQuizQuestions();
+
+  quizIndex=0;
+
+  quizScore=0;
+
+  document.getElementById("score")
+    .textContent="Score: 0";
+
+  renderQuiz();
+
+}
+
+
+function renderQuiz(){
+
+  const container=
+    document.getElementById("quiz");
+
+  if(!currentQuiz.length){
+
+    container.innerHTML=
+      `<div class="empty">
+        No quiz questions available.
+      </div>`;
+
+    return;
+  }
+
+  if(quizIndex>=currentQuiz.length){
+
+    container.innerHTML=`
+
+      <div class="quizq">
+
+        <h3>🎉 Quiz Complete!</h3>
+
+        <p>
+          You scored
+          <strong>${quizScore}</strong>
+          out of
+          <strong>${currentQuiz.length}</strong>.
+        </p>
+
+        <p>
+          ${
+            quizScore===currentQuiz.length
+            ? "👑 Perfect score! Barbie would be proud!"
+            : "💖 Keep practising — you are getting better!"
+          }
+        </p>
+
+      </div>
+    `;
+
+    return;
+  }
+
+  const q=currentQuiz[quizIndex];
+
+  container.innerHTML=`
+
+    <div class="quizq">
+
+      <p>
+        <strong>
+          Question ${quizIndex+1}
+          of ${currentQuiz.length}
+        </strong>
+      </p>
+
+      <h3>
+        ${escapeHTML(q.q)}
+      </h3>
+
+      ${q.options.map(
+        (option,index)=>`
+
+          <button
+            class="option"
+            data-index="${index}"
+          >
+            ${escapeHTML(option)}
+          </button>
+
+      `).join("")}
+
+    </div>
+  `;
+
+
+  container.querySelectorAll(".option")
+    .forEach(btn=>{
+
+      btn.addEventListener("click",()=>{
+
+        const selected=
+          Number(btn.dataset.index);
+
+        container.querySelectorAll(".option")
+          .forEach(b=>b.disabled=true);
+
+        if(selected===q.answer){
+
+          btn.classList.add("correct");
+
+          quizScore++;
+
+          state.quizCorrect++;
+
+          state.xp+=10;
+
+          toast("💖 Correct! +10 XP");
+
+        }else{
+
+          btn.classList.add("wrong");
+
+          const correct=
+            container.querySelector(
+              `[data-index="${q.answer}"]`
+            );
+
+          if(correct){
+            correct.classList.add("correct");
+          }
+
+          toast("💗 Almost! Keep learning.");
+
+        }
+
+        state.quizTotal++;
+
+        document.getElementById("score")
+          .textContent=
+          `Score: ${quizScore}`;
+
+        saveState();
+
+        updateAll();
+
+        setTimeout(()=>{
+
+          quizIndex++;
+
+          renderQuiz();
+
+        },900);
+
+      });
+
+    });
+
+}
+
+
+document.getElementById("newQuiz")
+  .addEventListener("click",newQuiz);
+
+
+document.getElementById("retryQuiz")
+  .addEventListener("click",newQuiz);
+
+
+document.getElementById("quizFilter")
+  .addEventListener("change",newQuiz);
+
+
+/* =========================================================
+   ANALYTICS
+========================================================= */
+
+function updateAnalytics(){
+
+  document.getElementById("weekTopics")
+    .textContent=state.studyDays.length;
+
+  document.getElementById("weekCards")
+    .textContent=state.reviews;
+
+  const accuracy=
+    state.quizTotal
+    ? Math.round(
+        state.quizCorrect/
+        state.quizTotal*100
+      )
+    :0;
+
+  document.getElementById("weekAccuracy")
+    .textContent=accuracy+"%";
+
+  document.getElementById("weekXP")
+    .textContent=state.xp;
+
+
+  const container=
+    document.getElementById("subjectAnalytics");
+
+  container.innerHTML="";
+
+  Object.entries(syllabus)
+    .forEach(([subject,data])=>{
+
+      let total=0;
+      let done=0;
+
+      Object.entries(data.units)
+        .forEach(([unit,topics])=>{
+
+          total+=topics.length;
+
+          topics.forEach(topic=>{
+
+            if(state.completed[
+              topicId(subject,unit,topic)
+            ]){
+              done++;
+            }
+
+          });
+
+        });
+
+      const pct=
+        total
+        ? Math.round(done/total*100)
+        :0;
+
+      container.innerHTML+=`
+
+        <div class="barrow">
+
+          <span>
+            ${escapeHTML(subject)}
+          </span>
+
+          <div class="bar">
+            <i style="width:${pct}%"></i>
+          </div>
+
+          <strong>
+            ${pct}%
+          </strong>
+
+        </div>
+      `;
+
+    });
+
+}
+
+
+/* =========================================================
+   EXPORT
+========================================================= */
+
+document.getElementById("exportBtn")
+  .addEventListener("click",()=>{
+
+    const data={
+      ...state,
+      exportedAt:new Date().toISOString()
+    };
+
+    const blob=new Blob(
+      [JSON.stringify(data,null,2)],
+      {type:"application/json"}
+    );
+
+    const url=URL.createObjectURL(blob);
+
+    const a=document.createElement("a");
+
+    a.href=url;
+
+    a.download=
+      "barbie-study-dreamhouse-progress.json";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+    toast("📔 Progress exported!");
+
+  });
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+document.getElementById("resetBtn")
+  .addEventListener("click",()=>{
+
+    const confirmed=
+      confirm(
+        "Are you sure you want to reset all study progress?"
+      );
+
+    if(!confirmed)return;
+
+    localStorage.removeItem(
+      "barbieStudyState"
+    );
+
+    location.reload();
+
+  });
+
+
+/* =========================================================
+   UPDATE EVERYTHING
+========================================================= */
+
+function updateAll(){
+
+  updateProgress();
+
+  updateCountdown();
+
+  updateAnalytics();
+
+  document.getElementById("nameDisplay")
+    .textContent=state.name || "Study Star";
+
+  document.getElementById("xp")
+    .textContent=state.xp;
+
+  document.getElementById("streak")
+    .textContent=state.streak;
+
+}
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+renderSubjects();
+
+updateAll();
+
+updateCardCount();
+
+showCard();
+
+newQuiz();
+renderTimer();
+
+</script>
+
+</body>
+</html>
